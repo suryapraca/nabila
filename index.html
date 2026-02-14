@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Valentine untuk Nabila 💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #fda4af 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        audio { display: none; }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        /* Notes Container */
+        .notes-wrapper {
+            position: relative;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .notes {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.1),
+                -5px 5px 15px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            border: 2px solid #fde047;
+            position: relative;
+            background-image: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(236, 72, 153, 0.03) 2px,
+                    rgba(236, 72, 153, 0.03) 4px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 1.5rem,
+                    rgba(236, 72, 153, 0.05) 1.5rem,
+                    rgba(236, 72, 153, 0.05) 1.6rem
+                );
+            background-color: #fffbeb;
+        }
+
+        .notes::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 30px;
+            width: 60px;
+            height: 20px;
+            background: #ec4899;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            animation: stickerBounce 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes stickerBounce {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-8px) rotate(5deg); }
+        }
+
+        .notes::after {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 32px;
+            width: 56px;
+            height: 18px;
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+            border-radius: 50%;
+            z-index: 9;
+        }
+
+        .notes-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .notes-title {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: #be185d;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .notes-subtitle {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: #9d174d;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .notes-content {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: #831843;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            text-align: justify;
+        }
+
+        .notes-content p {
+            margin-bottom: 1.2rem;
+        }
+
+        .notes-signature {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: #ec4899;
+            text-align: right;
+            margin-top: 2rem;
+            font-weight: 700;
+        }
+
+        /* Character Beruang */
+        .character {
+            position: absolute;
+            bottom: -60px;
+            right: 30px;
+            font-size: 120px;
+            animation: characterBounce 3s ease-in-out infinite;
+            cursor: pointer;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+            transition: transform 0.2s ease;
+            z-index: 20;
+        }
+
+        .character:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes characterBounce {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            25% {
+                transform: translateY(-30px) rotate(-3deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-25px) rotate(3deg);
+            }
+        }
+
+        /* Heart bubbles dari karakter */
+        .heart-bubble {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: floatUp 2s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) translateX(30px) scale(0.5);
+            }
+        }
+
+        /* Button */
+        .button {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+            margin-top: 1.5rem;
+            animation: bounceIn 1s ease-out 0.5s backwards;
+        }
+
+        .button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 40px rgba(236, 72, 153, 0.5);
+        }
+
+        .button:active {
+            transform: scale(0.95);
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease-out;
+            pointer-events: none;
+            margin-top: 3rem;
+        }
+
+        .gallery-section.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .gallery-title {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #be185d;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Polaroid Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            justify-items: center;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 1.2rem;
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(0, 0, 0, 0.05);
+            transform: rotate(-2deg);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            animation: slideUp 0.6s ease-out forwards;
+            max-width: 280px;
+            width: 100%;
+        }
+
+        .polaroid:nth-child(1) { animation-delay: 0.1s; }
+        .polaroid:nth-child(2) { animation-delay: 0.2s; }
+        .polaroid:nth-child(3) { animation-delay: 0.3s; }
+        .polaroid:nth-child(4) { animation-delay: 0.4s; }
+
+        .polaroid:nth-child(2n) {
+            transform: rotate(2deg);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 
+                0 20px 60px rgba(236, 72, 153, 0.25),
+                0 0 0 1px rgba(0, 0, 0, 0.05);
+        }
+
+        .polaroid-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 0.8rem;
+            border-radius: 2px;
+        }
+
+        .polaroid-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            color: #be185d;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .notes {
+                padding: 2.5rem;
+            }
+
+            .character {
+                bottom: -50px;
+                right: 20px;
+                font-size: 100px;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .polaroid {
+                padding: 1rem;
+            }
+
+            .polaroid-text {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .notes {
+                padding: 2rem;
+                margin-bottom: 80px;
+            }
+
+            .character {
+                bottom: -70px;
+                right: 10px;
+                font-size: 80px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .polaroid {
+                padding: 0.9rem;
+                max-width: 100%;
+            }
+
+            .notes-content {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #831843;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            animation: fadeIn 1s ease-out 1s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hidden Audio -->
+    <audio id="bgMusic" autoplay loop volume="0.5">
+        <source src="./bahagiaku.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Notes Section -->
+        <div class="notes-wrapper">
+            <div class="notes">
+                <!-- Notes Header -->
+                <div class="notes-header">
+                    <h1 class="notes-title">Happy Valentine</h1>
+                    <p class="notes-subtitle">Untuk Nabila Damayanti 💕</p>
+                </div>
+
+                <!-- Notes Content -->
+                <div class="notes-content">
+                    <p>
+                        Happy Valentine Sayang, Maaf yaa akhir - akhir ini komunikasi kita kurang lancar, aku bakal coba perbaikin itu,
+                    </p>
+
+                    <p>
+                        Terimakasih udah mau jadi pasangan yg selalu ada buat aku, 
+                    </p>
+
+                    <p>
+                        Semoga kita langgeng terus sampe sah nanti yaa, maaf kalo kata" atau design nya norak hehe, ga puitis aku yangg
+                    </p>
+
+                    <p>
+                        I love youu more than Coffee Nabilakuu, hehehe
+                    </p>
+                </div>
+
+                <!-- Signature -->
+                <div class="notes-signature">
+                    Forever Yours 💕
+                </div>
+
+                <!-- Button -->
+                <div style="text-align: center;">
+                    <button class="button" onclick="openGallery()">🎀 Buka Galeri 🎀</button>
+                </div>
+
+                <!-- Character Beruang -->
+                <div class="character" onclick="characterHeart()">🐻</div>
+            </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <div class="gallery-section" id="gallerySection">
+            <h2 class="gallery-title">✨ Kenangan Indah Kita ✨</h2>
+            
+            <div class="gallery">
+                <div class="polaroid">
+                    <img src="./1.jpeg" alt="Kenangan 1" class="polaroid-img">
+                    <div class="polaroid-text">Momen Istimewa</div>
+                </div>
+
+                <div class="polaroid">
+                    <img src="./2.jpeg" alt="Kenangan 2" class="polaroid-img">
+                    <div class="polaroid-text">Senyum Terbaik</div>
+                </div>
+
+                <div class="polaroid">
+                    <img src="./3.jpeg" alt="Kenangan 3" class="polaroid-img">
+                    <div class="polaroid-text">Kebersamaan</div>
+                </div>
+
+                <div class="polaroid">
+                    <img src="./4.jpeg" alt="Kenangan 4" class="polaroid-img">
+                    <div class="polaroid-text">Cinta Sejati</div>
+                </div>
+            </div>
+
+            <div class="footer">
+                Made with 💖 just for you
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Music autoplay
+        const bgMusic = document.getElementById('bgMusic');
+        
+        window.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play().catch(() => console.log('Music is ready'));
+            }
+        }, { once: true });
+
+        window.addEventListener('load', () => {
+            bgMusic.play().catch(() => console.log('Music will start on interaction'));
+        });
+
+        // Open Gallery Function
+        function openGallery() {
+            const gallerySection = document.getElementById('gallerySection');
+            gallerySection.classList.add('show');
+            
+            setTimeout(() => {
+                gallerySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        // Character Heart Animation
+        function characterHeart() {
+            const character = document.querySelector('.character');
+            const rect = character.getBoundingClientRect();
+            
+            // Bounce animation
+            character.style.animation = 'none';
+            setTimeout(() => {
+                character.style.animation = '';
+            }, 10);
+
+            // Create floating hearts
+            const hearts = ['💕', '💖', '💗'];
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'heart-bubble';
+                    bubble.textContent = hearts[i % 3];
+                    bubble.style.left = rect.left + 20 + 'px';
+                    bubble.style.top = rect.top + 'px';
+                    document.body.appendChild(bubble);
+                    
+                    setTimeout(() => bubble.remove(), 2000);
+                }, i * 200);
+            }
+        }
+    </script>
+</body>
+</html>
